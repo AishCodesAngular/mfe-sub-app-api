@@ -1,0 +1,45 @@
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+  <div class="forGridDiv">
+    <div class="div1">Firstname:</div>
+    <div class="div2">
+      <input type="text" formControlName="firstName" placeholder="Enter first name">
+      <div class="error" *ngIf="myForm.get('firstName')?.touched && myForm.get('firstName')?.invalid">
+        First name is required
+      </div>
+    </div>
+
+    <div class="div3">LastName:</div>
+    <div class="div4">
+      <input type="text" formControlName="lastName" placeholder="Enter last name">
+      <div class="error" *ngIf="myForm.get('lastName')?.touched && myForm.get('lastName')?.invalid">
+        Last name is required
+      </div>
+    </div>
+
+    <div class="div5">Gender:</div>
+    <div class="div6">
+      <select formControlName="gender">
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+      <div class="error" *ngIf="myForm.get('gender')?.touched && myForm.get('gender')?.invalid">
+        Gender is required
+      </div>
+    </div>
+
+    <div class="div7">DOB:</div>
+    <div class="div8">
+      <input type="date" formControlName="dob">
+      <div class="error" *ngIf="myForm.get('dob')?.touched && myForm.get('dob')?.invalid">
+        Date of birth is required
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; text-align: center;">
+    <button type="submit" [disabled]="myForm.invalid">Submit</button>
+  </div>
+
+  
+</form>
