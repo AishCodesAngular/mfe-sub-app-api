@@ -142,13 +142,13 @@ onSubmit() {
 
     console.log('✅ Form Submitted:', updatedUser);
     // localStorage.setItem('formSubmit', JSON.stringify(updatedUser));
-    this.submitForm();
+    // this.submitForm();
     // Notify host about user addition/update
-    // this.messageBus.emit(
-    //   'TEST_USER_UPDATED',
-    //   { user: updatedUser },
-    //   'mfe'
-    // );
+    this.messageBus.emit(
+      'TEST_USER_UPDATED',
+      { user: updatedUser },
+      'mfe'
+    );
 
   } else {
     console.warn('⚠️ Please fill all required fields');
@@ -156,69 +156,69 @@ onSubmit() {
 }
 
 
-saveFormData() {
-   let tempForm = this.myForm.value;
-    this.apiService
-      .saveUserData(tempForm)
-      .pipe(
-        takeUntil(this.destroy$),
-      )
-      .subscribe({
-        next: (savedData) => {
-          console.log('form submitted successfully!',savedData);
-           this.messageBus.emit(
-            'TEST_USER_UPDATED',
-            { user: savedData },
-            'mfe'
-          );
-        },
-        error: (error) => {
-          console.error("Error submitting form:", error);
-        },
-      });
-}
+// saveFormData() {
+//    let tempForm = this.myForm.value;
+//     this.apiService
+//       .saveUserData(tempForm)
+//       .pipe(
+//         takeUntil(this.destroy$),
+//       )
+//       .subscribe({
+//         next: (savedData) => {
+//           console.log('form submitted successfully!',savedData);
+//            this.messageBus.emit(
+//             'TEST_USER_UPDATED',
+//             { user: savedData },
+//             'mfe'
+//           );
+//         },
+//         error: (error) => {
+//           console.error("Error submitting form:", error);
+//         },
+//       });
+// }
 
-updateFormData() {
-   let tempForm = this.myForm.value;
-    this.apiService
-      .updateUserData(tempForm, 1)
-      .pipe(
-        takeUntil(this.destroy$),
-      )
-      .subscribe({
-        next: (savedData) => {
-          console.log('form submitted successfully!',savedData);
-           this.messageBus.emit(
-            'TEST_USER_UPDATED',
-            { user: savedData },
-            'mfe'
-          );
-        },
-        error: (error) => {
-          console.error("Error submitting form:", error);
-        },
-      });
-}
+// updateFormData() {
+//    let tempForm = this.myForm.value;
+//     this.apiService
+//       .updateUserData(tempForm, 1)
+//       .pipe(
+//         takeUntil(this.destroy$),
+//       )
+//       .subscribe({
+//         next: (savedData) => {
+//           console.log('form submitted successfully!',savedData);
+//            this.messageBus.emit(
+//             'TEST_USER_UPDATED',
+//             { user: savedData },
+//             'mfe'
+//           );
+//         },
+//         error: (error) => {
+//           console.error("Error submitting form:", error);
+//         },
+//       });
+// }
 
 
- private submitForm(): void {
-    this.apiService
-      .checkIfFormExists()
-      .pipe(takeUntil(this.destroy$))
-      .subscribe({
-        next: (response: any) => {
-          console.log(response);
-          if (response.length > 0) {
-            this.updateFormData();
-          } else {
-            this.saveFormData();
-          }
-        },
-        error: (error) => {
-          console.error("Error loading saved form state:", error);
-        },
-      });
-  }
+//  private submitForm(): void {
+//     this.apiService
+//       .checkIfFormExists()
+//       .pipe(takeUntil(this.destroy$))
+//       .subscribe({
+//         next: (response: any) => {
+//           console.log(response);
+//           if (response.length > 0) {
+//             this.updateFormData();
+//           } else {
+//             this.saveFormData();
+//           }
+//         },
+//         error: (error) => {
+//           console.error("Error loading saved form state:", error);
+//         },
+//       });
+//   }
 
 
 
