@@ -1,0 +1,85 @@
+<div>
+    @if(!isEdit) {
+        <div style="display: inline-block; text-align: right; color:rgb(61, 7, 209); 
+        cursor: pointer; float: right; padding: 5px 18px 5px 18px; border: solid 1px #00000021; border-radius: 10px;" 
+        (click)="enableEdit()" ><i  class="fa fa-edit" style="font-size:18px;color:rgb(61, 7, 209)"></i> Edit</div>
+        }
+        <h3><span class="first-upper"></span> PERSONAL DETAILS FORM CRUD MFE</h3>
+        @if(!isEdit) {
+          <div class="forGridDiv">
+            <div class="div1">Firstname:</div>
+            <div class="div2">
+              
+                {{updatedValue.firstName}}
+              
+            </div>
+            <div class="div3">LastName:</div>
+            <div class="div4">
+             
+                {{updatedValue.lastName}}
+            </div>
+            <div class="div5">Gender:</div>
+            <div class="div6">
+            
+                {{updatedValue.gender}}
+
+            </div>
+            <div class="div7">DOB:</div>
+            <div class="div8">
+               
+                {{updatedValue.dob}}
+            </div>
+        </div>
+        }
+         <div style="color: red; margin-bottom: 20px;">{{errorMsg}}</div>
+</div>
+
+
+
+ @if(isEdit) {
+<form [formGroup]="myForm" (ngSubmit)="onSubmit()">
+  <div class="forGridDiv">
+    <div class="div1">Firstname:</div>
+    <div class="div2">
+      <input type="text" formControlName="firstName" placeholder="Enter first name">
+      <div class="error" *ngIf="myForm.get('firstName')?.touched && myForm.get('firstName')?.invalid">
+        First name is required
+      </div>
+    </div>
+
+    <div class="div3">LastName:</div>
+    <div class="div4">
+      <input type="text" formControlName="lastName" placeholder="Enter last name">
+      <div class="error" *ngIf="myForm.get('lastName')?.touched && myForm.get('lastName')?.invalid">
+        Last name is required
+      </div>
+    </div>
+
+    <div class="div5">Gender:</div>
+    <div class="div6">
+      <select formControlName="gender">
+        <option value="">Select gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+      <div class="error" *ngIf="myForm.get('gender')?.touched && myForm.get('gender')?.invalid">
+        Gender is required
+      </div>
+    </div>
+
+    <div class="div7">DOB:</div>
+    <div class="div8">
+      <input type="date" formControlName="dob">
+      <div class="error" *ngIf="myForm.get('dob')?.touched && myForm.get('dob')?.invalid">
+        Date of birth is required
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; text-align: center;">
+    <button type="submit" [disabled]="myForm.invalid">Submit</button>
+  </div>
+
+  
+</form>
+ }

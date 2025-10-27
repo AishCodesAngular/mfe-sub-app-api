@@ -13,15 +13,19 @@ export class ApiService {
 
   constructor(private _http: HttpClient) {}
 
-  saveUserData(userData: User): Observable<User> {
-    return this._http.post<User>(`${this.baseURL}/submitForm`, userData);
+ getUserData(id:any,apiName:any): Observable<User | null> {
+    return this._http.get<User>(`${this.baseURL}/` + apiName + `/${id}`);
   }
 
-  checkIfFormExists(): Observable<User | null> {
-    return this._http.get<User>(`${this.baseURL}/submitForm`);
+  saveUserData(userData: User,apiName:any): Observable<User> {
+    return this._http.post<User>(`${this.baseURL}/` + apiName, userData);
   }
 
-  updateUserData(userData: User, id:any): Observable<User> {
-    return this._http.put<User>(`${this.baseURL}/submitForm` + `/${id}`, userData)
+  checkIfFormExists(apiName:any): Observable<User | null> {
+    return this._http.get<User>(`${this.baseURL}/` + apiName);
+  }
+
+  updateUserData(userData: User, id:any,apiName:any): Observable<User> {
+    return this._http.put<User>(`${this.baseURL}/` + apiName + `/${id}`, userData)
   }
 }

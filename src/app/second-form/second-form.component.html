@@ -1,0 +1,107 @@
+<div>
+    @if(!isEdit) {
+        <div style="display: inline-block; text-align: right; color:rgb(61, 7, 209); 
+        cursor: pointer; float: right; padding: 5px 18px 5px 18px; border: solid 1px #00000021; border-radius: 10px;" 
+        (click)="enableEdit()" ><i  class="fa fa-edit" style="font-size:18px;color:rgb(61, 7, 209)"></i> Edit</div>
+        }
+        <h3><span class="first-upper"></span>ADDRESS FORM CRUD MFE</h3>
+        @if(!isEdit) {
+          <div class="forGridDiv">
+            <div class="div1">Address Line 1:</div>
+            <div class="div2">
+              
+                {{updatedValue.address1}}
+              
+            </div>
+            <div class="div3">Address Line 2:</div>
+            <div class="div4">
+             
+                {{updatedValue.address2}}
+            </div>
+            <div class="div5">City:</div>
+            <div class="div6">
+            
+                {{updatedValue.city}}
+
+            </div>
+            <div class="div7">State:</div>
+            <div class="div8">
+               
+                {{updatedValue.state}}
+            </div>
+              <div class="div9">Country:</div>
+            <div class="div10">
+               
+                {{updatedValue.country}}
+            </div>
+            <div class="div11">Postal Code:</div>
+            <div class="div12">
+               
+                {{updatedValue.postalCode}}
+            </div>
+        </div>
+        }
+         <div style="color: red; margin-bottom: 20px;">{{errorMsg}}</div>
+</div>
+
+
+
+ @if(isEdit) {
+<form [formGroup]="addressForm" (ngSubmit)="onSubmit()">
+  <div class="forGridDiv">
+    <div class="div1">Address Line 1:</div>
+    <div class="div2">
+      <input type="text" formControlName="address1" placeholder="Enter address line 1">
+      <div class="error" *ngIf="addressForm.get('address1')?.touched && addressForm.get('address1')?.invalid">
+        Address Line 1 is required
+      </div>
+    </div>
+
+    <div class="div3">Address Line 2:</div>
+    <div class="div4">
+      <input type="text" formControlName="address2" placeholder="Enter address line 2">
+      <div class="error" *ngIf="addressForm.get('address2')?.touched && addressForm.get('address2')?.invalid">
+        Address Line 2 is required
+      </div>
+    </div>
+
+    <div class="div5">City:</div>
+    <div class="div6">
+      <input type="text" formControlName="city" placeholder="Enter city">
+      <div class="error" *ngIf="addressForm.get('city')?.touched && addressForm.get('city')?.invalid">
+        City is required
+      </div>
+    </div>
+
+    <div class="div7">State:</div>
+    <div class="div8">
+      <input type="text" formControlName="state">
+      <div class="error" *ngIf="addressForm.get('state')?.touched && addressForm.get('state')?.invalid">
+        State is required
+      </div>
+    </div>
+
+    <div class="div9">Country:</div>
+    <div class="div10">
+      <input type="text" formControlName="country">
+      <div class="error" *ngIf="addressForm.get('country')?.touched && addressForm.get('country')?.invalid">
+        Country is required
+      </div>
+    </div>
+
+     <div class="div11">Postal Code:</div>
+    <div class="div12">
+      <input type="text" formControlName="postalCode">
+      <div class="error" *ngIf="addressForm.get('postalCode')?.touched && addressForm.get('postalCode')?.invalid">
+        Postal Code is required
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 20px; text-align: center;">
+    <button type="submit" [disabled]="addressForm.invalid">Submit</button>
+  </div>
+
+  
+</form>
+ }
